@@ -1,0 +1,6 @@
+.lm-legal-page {background:#111;color:#eee;max-width:100%;padding:110px max(24px,calc((100% - 860px)/2)) 100px;overflow-wrap:anywhere;line-height:1.75;}
+.lm-legal-page h1,.lm-legal-page h2,.lm-legal-page a {color:#c9a45c;}
+.lm-legal-page h1 {font-size:clamp(32px,5vw,52px);}
+.lm-legal-page h2 {font-size:clamp(20px,3vw,27px);margin:32px 0 12px;}
+.lm-legal-page p {margin:0 0 16px;}
+.lm-legal-page aside {border:1px solid #c9a45c;padding:16px;margin:24px 0;}

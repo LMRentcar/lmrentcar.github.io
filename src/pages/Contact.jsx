@@ -6,6 +6,7 @@ import {
 import { company, whatsappLink } from '../data/company'
 
 export default function Contact() {
+  const [showMap, setShowMap] = useState(false)
   const [form, setForm] = useState({
     name: '',
     car: '',
@@ -182,15 +183,46 @@ export default function Contact() {
           </div>
         </div>
 
-        <iframe
-          title="Mappa sede L.M. Rent Car"
-          src="https://www.google.com/maps?q=Via%20Ferrari%2049%2C%20Palma%20Campania&output=embed"
-          width="100%"
-          height="400"
-          style={{border:0}}
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
+        {!showMap ? (
+          <div style={{
+            minHeight: 300,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 18,
+            padding: 24,
+            textAlign: 'center',
+            background: '#171717',
+            border: '1px solid #c9a45c'
+          }}>
+            <p style={{color: '#fff'}}>
+              L.M. RENT CAR — Via Ferrari 49, Palma Campania (NA)
+            </p>
+            <p style={{color: '#bbb', maxWidth: 460}}>
+              Cliccando sul pulsante, caricherai Google Maps.
+              Il servizio potrebbe trattare dati personali
+              secondo la propria informativa privacy.
+            </p>
+            <button
+              type="button"
+              className="btn btn-gold"
+              onClick={() => setShowMap(true)}
+            >
+              VISUALIZZA MAPPA
+            </button>
+          </div>
+        ) : (
+          <iframe
+            title="Mappa sede L.M. Rent Car"
+            src="https://www.google.com/maps?q=Via%20Ferrari%2049%2C%20Palma%20Campania&output=embed"
+            width="100%"
+            height="400"
+            style={{border:0}}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        )}
       </section>
     </main>
   )

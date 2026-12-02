@@ -1,0 +1,522 @@
+.lm-glass-nav {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .lm-glass-nav {
+    position: fixed;
+    left: 50%;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 9990;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 184px;
+    height: 66px;
+    box-sizing: border-box;
+    padding: 5px;
+    isolation: isolate;
+    border-radius: 100px;
+    background: rgba(25, 25, 28, .65);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid rgba(255,255,255,.32);
+    box-shadow:
+      0 10px 35px rgba(0,0,0,.28),
+      inset 0 1px 2px rgba(255,255,255,.35),
+      inset 0 -1px 2px rgba(255,255,255,.12);
+  }
+
+  .lm-glass-indicator {
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    left: 5px;
+    width: calc(50% - 5px);
+    border-radius: 100px;
+    background: linear-gradient(
+      145deg,
+      rgba(255,255,255,.25),
+      rgba(212,175,55,.12)
+    );
+    border: 1px solid rgba(255,255,255,.22);
+    box-shadow:
+      inset 0 1px 3px rgba(255,255,255,.3),
+      0 3px 12px rgba(0,0,0,.15);
+    transition: transform .45s cubic-bezier(.22,1,.36,1),
+                opacity .25s ease;
+    pointer-events: none;
+    z-index: -1;
+    box-sizing: border-box;
+  }
+
+  .lm-glass-nav[data-active="auto"] .lm-glass-indicator {
+    transform: translateX(100%);
+  }
+
+  .lm-glass-nav[data-active="none"] .lm-glass-indicator {
+    opacity: 0;
+  }
+
+  .lm-glass-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: rgba(255,255,255,.8);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    border-radius: 100px;
+    -webkit-tap-highlight-color: transparent;
+    transition: color .25s ease, transform .2s ease;
+  }
+
+  .lm-glass-item svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .lm-glass-item.active {
+    color: #e8ca80;
+  }
+
+  .lm-glass-item:active {
+    transform: scale(.88);
+  }
+
+  .lm-glass-item:focus-visible {
+    outline: 2px solid #e8ca80;
+    outline-offset: -3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-glass-indicator,
+  .lm-glass-item {
+    transition: none;
+  }
+}
+
+.lm-glass-nav {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lm-glass-indicator {
+  transition: transform .5s cubic-bezier(.34,1.56,.64,1),
+              opacity .25s ease;
+}
+
+.lm-glass-item {
+  -webkit-user-drag: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-glass-indicator {
+    transition: none;
+  }
+}
+
+/* LIQUID LENS V2 */
+
+@media (max-width: 767px) {
+
+  .lm-glass-nav {
+    overflow: visible;
+    background: rgba(25,25,28,.38);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    backdrop-filter: blur(30px) saturate(180%);
+  }
+
+  .lm-glass-indicator {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    will-change: transform;
+    transition:
+      transform .55s cubic-bezier(.22,1.35,.36,1),
+      opacity .25s ease;
+  }
+
+  .lm-glass-indicator::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 100px;
+
+    background:
+      radial-gradient(
+        ellipse at 25% 0%,
+        rgba(255,255,255,.52),
+        transparent 55%
+      ),
+      linear-gradient(
+        160deg,
+        rgba(255,255,255,.20),
+        rgba(255,255,255,.04) 48%,
+        rgba(255,255,255,.16)
+      );
+
+    border: 1px solid rgba(255,255,255,.42);
+
+    box-shadow:
+      inset 0 2px 3px rgba(255,255,255,.60),
+      inset 0 -2px 4px rgba(255,255,255,.18),
+      inset 2px 0 5px rgba(255,255,255,.12),
+      0 4px 12px rgba(0,0,0,.18);
+
+    transform: scale(1);
+    will-change: transform;
+
+    transition:
+      transform .48s cubic-bezier(.22,1.4,.36,1),
+      box-shadow .3s ease,
+      background .3s ease;
+  }
+
+  .lm-glass-nav[data-pressed="true"]
+  .lm-glass-indicator::before {
+
+    transform: scale(1.20,1.24);
+
+    background:
+      radial-gradient(
+        ellipse at 25% 0%,
+        rgba(255,255,255,.65),
+        transparent 60%
+      ),
+      linear-gradient(
+        150deg,
+        rgba(255,255,255,.28),
+        rgba(255,255,255,.03) 50%,
+        rgba(255,255,255,.18)
+      );
+
+    box-shadow:
+      inset 0 3px 4px rgba(255,255,255,.75),
+      inset 0 -3px 5px rgba(255,255,255,.35),
+      inset 3px 0 6px rgba(255,255,255,.18),
+      0 10px 24px rgba(0,0,0,.24);
+
+    transition:
+      transform .28s cubic-bezier(.16,1,.3,1),
+      box-shadow .25s ease;
+  }
+
+  .lm-glass-nav[data-dragging="true"]
+  .lm-glass-indicator::before {
+    transform: scale(1.27,1.17);
+  }
+
+  .lm-glass-item {
+    transition:
+      color .3s ease,
+      transform .4s cubic-bezier(.22,1.3,.36,1);
+  }
+
+  .lm-glass-item:active {
+    transform: scale(1.04);
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-glass-indicator,
+  .lm-glass-indicator::before,
+  .lm-glass-item {
+    transition: none !important;
+  }
+}
+
+/* LIQUID GLASS V3 - CLEAR CRYSTAL */
+
+@media (max-width: 767px) {
+
+  .lm-glass-indicator::before {
+    background: linear-gradient(
+      155deg,
+      rgba(255,255,255,.07),
+      rgba(255,255,255,.01) 50%,
+      rgba(255,255,255,.04)
+    );
+
+    border: 1px solid rgba(255,255,255,.16);
+
+    box-shadow:
+      inset 0 1px 2px rgba(255,255,255,.20),
+      inset 0 -1px 2px rgba(255,255,255,.08),
+      0 4px 12px rgba(0,0,0,.12);
+  }
+
+  .lm-glass-nav[data-pressed="true"]
+  .lm-glass-indicator::before {
+
+    background: linear-gradient(
+      155deg,
+      rgba(255,255,255,.10),
+      rgba(255,255,255,.01) 50%,
+      rgba(255,255,255,.06)
+    );
+
+    border: 1px solid rgba(255,255,255,.22);
+
+    box-shadow:
+      inset 0 1px 3px rgba(255,255,255,.28),
+      inset 0 -1px 3px rgba(255,255,255,.12),
+      0 8px 20px rgba(0,0,0,.18);
+  }
+
+}
+
+/* SAFARI DYNAMIC NAVIGATION */
+
+@media (max-width: 767px) {
+
+  .lm-glass-nav {
+    transition:
+      width .48s cubic-bezier(.22,1,.36,1),
+      height .48s cubic-bezier(.22,1,.36,1),
+      bottom .48s cubic-bezier(.22,1,.36,1),
+      background .35s ease,
+      box-shadow .35s ease;
+  }
+
+  .lm-glass-item span {
+    max-height: 16px;
+    opacity: 1;
+    overflow: hidden;
+    transition:
+      opacity .2s ease,
+      max-height .4s cubic-bezier(.22,1,.36,1);
+  }
+
+  .lm-glass-item svg {
+    flex-shrink: 0;
+    transition:
+      width .4s cubic-bezier(.22,1,.36,1),
+      height .4s cubic-bezier(.22,1,.36,1);
+  }
+
+  .lm-glass-nav[data-compact="true"] {
+    width: 126px;
+    height: 46px;
+    bottom: calc(9px + env(safe-area-inset-bottom, 0px));
+
+    background: rgba(25,25,28,.32);
+
+    box-shadow:
+      0 5px 18px rgba(0,0,0,.18),
+      inset 0 1px 2px rgba(255,255,255,.15);
+  }
+
+  .lm-glass-nav[data-compact="true"] .lm-glass-item {
+    gap: 0;
+  }
+
+  .lm-glass-nav[data-compact="true"] .lm-glass-item span {
+    opacity: 0;
+    max-height: 0;
+  }
+
+  .lm-glass-nav[data-compact="true"] .lm-glass-item svg {
+    width: 20px;
+    height: 20px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-glass-nav,
+  .lm-glass-item span,
+  .lm-glass-item svg {
+    transition: none !important;
+  }
+}
+
+/* MOBILE TOUCH FIX */
+
+.lm-glass-nav,
+.lm-glass-nav * {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lm-glass-item svg,
+.lm-glass-item span,
+.lm-glass-indicator {
+  pointer-events: none;
+}
+
+.lm-glass-nav[data-dragging="true"] {
+  transition: none;
+}
+
+.lm-glass-nav[data-dragging="true"]
+.lm-glass-indicator {
+  transition: none !important;
+  will-change: transform;
+}
+
+/* NASCONDI SU COMPUTER */
+
+@media (hover: hover) and (pointer: fine) {
+  .lm-glass-nav {
+    display: none !important;
+  }
+
+  body {
+    padding-bottom: 0;
+  }
+}
+
+/* ULTRA FLUID LIQUID GLASS */
+
+@media (max-width: 767px) {
+
+  .lm-glass-indicator {
+    will-change: transform;
+    transition: transform .42s
+      cubic-bezier(.22,1.25,.36,1);
+  }
+
+  .lm-glass-nav[data-live-drag="true"]
+  .lm-glass-indicator {
+    transition: none !important;
+  }
+
+  .lm-glass-nav[data-live-drag="true"]
+  .lm-glass-indicator::before {
+    transform: scale(1.23,1.16);
+  }
+
+  .lm-glass-item {
+    touch-action: none;
+    cursor: pointer;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-glass-indicator {
+    transition: none !important;
+  }
+}
+
+/* ULTRA SMOOTH PERFORMANCE */
+
+@media (max-width: 767px) {
+
+  .lm-glass-nav {
+    touch-action: none !important;
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+  }
+
+  .lm-glass-indicator {
+    pointer-events: none !important;
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition: transform .38s
+      cubic-bezier(.22,1.15,.36,1);
+  }
+
+  .lm-glass-indicator::before {
+    will-change: transform;
+    backface-visibility: hidden;
+    transition: transform .32s
+      cubic-bezier(.22,1.25,.36,1);
+  }
+
+  .lm-glass-nav[data-pressed="true"] {
+    transition: none;
+  }
+
+  .lm-glass-nav[data-compact="true"][data-pressed="true"] {
+    width: 126px;
+    height: 46px;
+  }
+
+  .lm-glass-nav[data-live-drag="true"]
+  .lm-glass-indicator {
+    transition: none !important;
+  }
+
+  .lm-glass-nav[data-live-drag="true"]
+  .lm-glass-indicator::before {
+    transform: scale(1.23,1.17);
+  }
+
+  .lm-glass-item {
+    pointer-events: auto !important;
+    position: relative;
+    z-index: 2;
+  }
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lm-glass-nav {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-glass-indicator,
+  .lm-glass-indicator::before {
+    transition: none !important;
+  }
+}
+
+/* LIQUID GLASS - COMPACT DESIGN */
+
+@media (max-width: 767px) {
+
+  .lm-glass-nav,
+  .lm-glass-nav[data-pressed="true"] {
+    width: 164px;
+    height: 58px;
+  }
+
+  .lm-glass-item {
+    font-size: 10px;
+    gap: 2px;
+  }
+
+  .lm-glass-item svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .lm-glass-nav[data-compact="true"],
+  .lm-glass-nav[data-compact="true"][data-pressed="true"] {
+    width: 116px;
+    height: 44px;
+  }
+
+  .lm-glass-nav[data-compact="true"] .lm-glass-item svg {
+    width: 19px;
+    height: 19px;
+  }
+
+}
+
+/* LM RENT CAR - Navigazione esclusiva app PWA */
+
+@media not all and (display-mode: standalone) {
+  .lm-glass-nav {
+    display: none !important;
+  }
+}
+

@@ -45,6 +45,16 @@ export default function Footer() {
         <span>{company.email}</span>
       </div>
     
+      <div className="lm-footer-legal">
+        <Link to="/privacy-policy">
+          Privacy Policy
+        </Link>
+        <span aria-hidden="true">·</span>
+        <Link to="/cookie-policy">
+          Cookie Policy
+        </Link>
+      </div>
+
       <div className="gifra-developer-credit">
         <span>DESIGNED &amp; DEVELOPED BY</span>
         <strong>GIFRA</strong>

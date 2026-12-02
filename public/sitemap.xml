@@ -1,6 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://lmrentcar.pages.dev/</loc>
-  </url>
+  <url><loc>https://lmrentcar.pages.dev/</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/flotta</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/servizi</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/chi-siamo</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/contatti</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/privacy-policy</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/cookie-policy</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/auto/fiat-panda</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/auto/fiat-500x</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/auto/smart-fortwo</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/auto/fiat-500</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/auto/smart-fortwo-grey</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/auto/audi-q3</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/auto/alfa-romeo-tonale</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/auto/lancia-ypsilon-bianca</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/auto/renault-clio-nera</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/auto/mercedes-classe-a</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/auto/lancia-ypsilon-nera</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/auto/fiat-500-cabrio</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/auto/renault-clio-bianca</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/auto/jeep-avenger</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/auto/citroen-nemo</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/auto/citroen-berlingo-lt</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/auto/jaecoo-8-hybrid-lt</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/auto/toyota-yaris-nera-lt</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/auto/honda-sh350i-lt</loc></url>
+  <url><loc>https://lmrentcar.pages.dev/auto/honda-adv350-lt</loc></url>
 </urlset>

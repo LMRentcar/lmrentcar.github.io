@@ -1,5 +1,7 @@
+import LegalPolicy from './pages/LegalPolicy'
+import MobileGlassNav from './components/MobileGlassNav'
 import SplashScreen from './components/SplashScreen'
-import { HashRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -25,7 +27,7 @@ export default function App() {
     <>
       <SplashScreen />
 
-    <HashRouter>
+    <BrowserRouter>
       <ScrollToTop/>
       <Navbar/>
       <Routes>
@@ -35,11 +37,14 @@ export default function App() {
         <Route path="/servizi" element={<Services/>}/>
         <Route path="/chi-siamo" element={<About/>}/>
         <Route path="/contatti" element={<Contact/>}/>
+        <Route path="/privacy-policy" element={<LegalPolicy kind="Privacy"/>}/>
+        <Route path="/cookie-policy" element={<LegalPolicy kind="Cookie"/>}/>
         <Route path="*" element={<Home/>}/>
       </Routes>
       <Footer/>
       <WhatsAppButton/>
-    </HashRouter>
+      <MobileGlassNav/>
+    </BrowserRouter>
   
     </>
 )
